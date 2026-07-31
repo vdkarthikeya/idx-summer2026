@@ -1,0 +1,13 @@
+model_name,r2_log_scale,r2_dollar_scale,mape,mdape,test_month,feature_set
+Linear Regression,0.4584,-0.8083,38.23,29.23,2026-06,7-feature baseline
+Decision Tree (default),0.8442,0.7428,17.79,11.38,2026-06,7-feature baseline
+Decision Tree (max_depth=10),0.8253,0.7312,19.35,13.54,2026-06,7-feature baseline
+Random Forest,0.9175,0.8579,12.79,8.42,2026-06,7-feature baseline
+Linear Regression,0.4594,-0.5023,38.54,29.27,2026-06,"9-feature (+ bed_bath_ratio, property_age)"
+Decision Tree (default),0.844,0.7464,17.77,11.36,2026-06,"9-feature (+ bed_bath_ratio, property_age)"
+Decision Tree (max_depth=10),0.8253,0.7348,19.35,13.55,2026-06,"9-feature (+ bed_bath_ratio, property_age)"
+Random Forest,0.9167,0.8552,12.86,8.6,2026-06,"9-feature (+ bed_bath_ratio, property_age)"
+Linear Regression (train-only outlier cutoff),0.8242116797124539,0.14676384254532948,20.003566133665345,14.575994339453374,2026-06,10-feature (+ school_district_encoded)
+Decision Tree (default),0.8333108077727379,0.7219074159463512,18.39100868267837,11.962616822430103,2026-06,10-feature (+ school_district_encoded)
+Decision Tree (max_depth=10),0.8654676896888416,0.7975831050605008,16.84603493532243,11.822124905111128,2026-06,10-feature (+ school_district_encoded)
+Random Forest (n_estimators=100),0.9173683986848061,0.8689507733345742,12.875404870400232,8.732126095017405,2026-06,10-feature (+ school_district_encoded)
