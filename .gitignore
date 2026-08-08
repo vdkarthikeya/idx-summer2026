@@ -7,3 +7,4 @@ data/metadata/
 data/processed/
 !data/notebooks/model_results_log.csv
 !data/notebooks/model_results_log_rolling.csv
+!data/notebooks/metrics_summary.csv

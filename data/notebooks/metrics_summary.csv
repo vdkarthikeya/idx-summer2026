@@ -1,0 +1,167 @@
+segment,n_homes,price_range,mape,mdape,r2,breakdown_type
+Q1 (lowest 20%),2543.0,"$185,000 - $575,000",13.356036472665487,7.744581117021276,0.154273590762255,price_band
+Q2,2543.0,"$575,772 - $800,000",9.439781765317939,6.478578124999999,-1.2638548857468974,price_band
+Q3,2559.0,"$801,000 - $1,100,000",10.788270917893914,7.54426912568306,-3.2587496973522567,price_band
+Q4,2520.0,"$1,100,005 - $1,650,000",12.417028704505494,9.625659081900867,-1.1752701725095847,price_band
+Q5 (highest 20%),2536.0,"$1,652,500 - $9,000,000",15.667792723981666,12.949972588856618,0.6804647688753935,price_band
+Ojai Unified,24.0,,24.708639717412943,20.977092748397435,,school_district
+Pajaro Valley Unified,33.0,,20.27983098787548,20.90406779661017,,school_district
+Laguna Beach Unified,23.0,,20.735614131421293,20.146295081967214,,school_district
+Oakland Unified,160.0,,23.661845044674227,18.923716275753062,,school_district
+Las Virgenes Unified,49.0,,20.684497632571198,17.263194973343488,,school_district
+Morongo Unified,72.0,,21.067040617958664,16.970884322888036,,school_district
+Santa Monica-Malibu Unified,22.0,,16.001140863671374,16.735730203682746,,school_district
+Coachella Valley Unified,64.0,,20.16093531955658,15.618304025179025,,school_district
+Manhattan Beach Unified,23.0,,19.547145938695405,15.251201754385965,,school_district
+Santa Clara Unified,27.0,,15.695700692313123,15.06371913580247,,school_district
+Palm Springs Unified,215.0,,19.77924785070192,14.855909090909092,,school_district
+San Mateo-Foster City,32.0,,19.09292746885334,14.504865554253286,,school_district
+Bear Valley Unified,50.0,,16.756112044561824,14.37456622736954,,school_district
+Los Gatos Union Elementary,20.0,,16.409548238244664,13.91769737950792,,school_district
+Acalanes Union High,90.0,,15.222745918411807,12.853709049079754,,school_district
+Del Mar Union Elementary,20.0,,15.280884890187657,12.843755160550458,,school_district
+Burbank Unified,43.0,,16.41705254441554,12.725834923664122,,school_district
+Pasadena Unified,89.0,,14.775288653030325,12.570383867832845,,school_district
+Monterey Peninsula Unified,31.0,,13.417900188612306,12.481057377049181,,school_district
+Palos Verdes Peninsula Unified,40.0,,13.44352607599294,12.461797767100055,,school_district
+Tustin Unified,49.0,,11.949551495854381,12.300729813664596,,school_district
+Berkeley Unified,62.0,,16.486916818492187,11.92127844505762,,school_district
+Rim of the World Unified,87.0,,16.25500311699541,11.915892193308549,,school_district
+Torrance Unified,65.0,,14.080452864711878,11.870818181818182,,school_district
+Desert Sands Unified,212.0,,15.573115246684447,11.839365146501079,,school_district
+Alameda Unified,29.0,,14.347662507239392,11.698810240963855,,school_district
+Fallbrook Union Elementary,43.0,,14.438626484927353,11.593576923076924,,school_district
+West Contra Costa Unified,97.0,,15.50792108807181,11.582336506622516,,school_district
+Huntington Beach City Elementary,39.0,,12.838837899215891,11.463960084033612,,school_district
+Cabrillo Unified,22.0,,15.720886767305581,11.45627436155914,,school_district
+Los Angeles Unified,1237.0,,14.390711920686483,11.364373737373738,,school_district
+Oxnard,42.0,,15.055739982582766,11.311418502268072,,school_district
+Long Beach Unified,163.0,,12.918501403726784,11.298562500000001,,school_district
+Paso Robles Joint Unified,33.0,,17.71794445658181,11.280247844827587,,school_district
+Barstow Unified,21.0,,11.94557324632387,11.210427083333334,,school_district
+Atascadero Unified,25.0,,13.836206339609616,11.15608695652174,,school_district
+Conejo Valley Unified,100.0,,14.353195658955844,11.155239607935757,,school_district
+Redwood City Elementary,38.0,,13.688712102926349,11.13832736314273,,school_district
+Summerville Union High,24.0,,17.27329082572791,11.051830005372492,,school_district
+Arcadia Unified,24.0,,12.86589088160599,11.019149265644955,,school_district
+Newport-Mesa Unified,85.0,,14.418752161517032,10.984407407407408,,school_district
+Encinitas Union Elementary,43.0,,14.300252971033267,10.98353312302839,,school_district
+Pleasanton Unified,29.0,,10.298692240111219,10.90596944294213,,school_district
+San Jose Unified,86.0,,12.817463010829094,10.895616452991453,,school_district
+San Lorenzo Valley Unified,20.0,,12.856948007952381,10.658542139776657,,school_district
+Gilroy Unified,22.0,,11.349609117823887,10.648254655638786,,school_district
+Snowline Joint Unified,33.0,,11.871947404103,10.452232142857143,,school_district
+Compton Unified,39.0,,11.799788270155759,10.431665601023019,,school_district
+Ventura Unified,64.0,,14.713354573255213,10.320406533755854,,school_district
+Castaic Union,20.0,,10.64683422901666,10.188055571341973,,school_district
+Lucia Mar Unified,58.0,,13.49654712739806,10.0382298997858,,school_district
+Carlsbad Unified,49.0,,12.47843423087623,9.932404632152588,,school_district
+Campbell Union High,42.0,,15.366460993584564,9.920090196793002,,school_district
+East Side Union High,53.0,,11.869007276419632,9.87146628662212,,school_district
+Valley Center-Pauma Unified,26.0,,12.537002413160614,9.840020538154489,,school_district
+San Diego Unified,342.0,,13.19664126405602,9.83849946390003,,school_district
+Santa Ana Unified,35.0,,13.205975060892808,9.824991610738255,,school_district
+Fountain Valley Elementary,23.0,,9.59693168656377,9.68290909090909,,school_district
+Claremont Unified,31.0,,13.183772599680497,9.677867647058823,,school_district
+Garden Grove Unified,58.0,,11.057188101115715,9.648552587965325,,school_district
+Montebello Unified,27.0,,9.673481115343314,9.611675,,school_district
+Placentia-Yorba Linda Unified,82.0,,10.821909384087268,9.537064528397565,,school_district
+Fremont Unified,61.0,,10.63723066610951,9.456023294509151,,school_district
+Orange Unified,102.0,,11.856217331134214,9.414848453177257,,school_district
+Martinez Unified,23.0,,12.632591351983931,9.396291666666666,,school_district
+Colton Joint Unified,32.0,,9.796827202733267,9.336063762626262,,school_district
+Mt. Diablo Unified,144.0,,11.834327737464385,9.148061411992263,,school_district
+San Luis Coastal Unified,55.0,,12.374773800242018,9.049117063492064,,school_district
+Poway Unified,123.0,,10.834369334646205,9.047751358695653,,school_district
+Irvine Unified,61.0,,10.29153936974106,9.020735735735736,,school_district
+Downey Unified,23.0,,8.540996442492045,8.98500644329897,,school_district
+ABC Unified,25.0,,9.620122143256566,8.903018867924528,,school_district
+Morgan Hill Unified,28.0,,10.180636976263813,8.879985482033014,,school_district
+Cajon Valley Union,65.0,,10.012545878767721,8.85659659090909,,school_district
+Liberty Union High,27.0,,10.54813396425211,8.853802447552447,,school_district
+Glendale Unified,62.0,,11.809452522474693,8.834815979381444,,school_district
+Fullerton Elementary,43.0,,10.244048550554183,8.792554347826087,,school_district
+San Marcos Unified,70.0,,12.505075507843138,8.71452208879505,,school_district
+Los Alamitos Unified,21.0,,10.624784505550302,8.69110103626943,,school_district
+Clovis Unified,24.0,,9.615973159240141,8.683970838631678,,school_district
+San Ramon Valley Unified,98.0,,11.023350969316164,8.668007283834585,,school_district
+Paradise Unified,31.0,,15.932433389037929,8.594805743243244,,school_district
+Sulphur Springs Union,31.0,,11.097230792890754,8.574129032258064,,school_district
+Capistrano Unified,261.0,,11.590199420684781,8.495650319829425,,school_district
+Oceanside Unified,75.0,,11.115580241098879,8.454695062923525,,school_district
+Yucaipa-Calimesa Joint Unified,50.0,,11.663069594904764,8.412115112160567,,school_district
+Chico Unified,96.0,,10.74148034642109,8.36790362051241,,school_district
+Bonita Unified,36.0,,9.676250719374508,8.326496199209164,,school_district
+Ramona City Unified,26.0,,12.312131397157893,8.230377371916509,,school_district
+Pomona Unified,62.0,,11.17763702422,8.144759281015038,,school_district
+Newark Unified,23.0,,7.06374140149694,8.132946808510638,,school_district
+San Bernardino City Unified,109.0,,11.192567828888643,7.966035031847134,,school_district
+Banning Unified,41.0,,11.497824831687405,7.930775862068966,,school_district
+Castro Valley Unified,25.0,,9.879445919294254,7.8582763337893295,,school_district
+Alhambra Unified,29.0,,12.12573632436486,7.663848039215686,,school_district
+Oroville City Elementary,27.0,,10.208141045562408,7.565655487804879,,school_district
+New Haven Unified,21.0,,9.531827674174009,7.559877760252366,,school_district
+Saddleback Valley Unified,115.0,,8.9905854786017,7.543970588235293,,school_district
+Oxnard Union High,72.0,,9.573831722610672,7.535374620402075,,school_district
+Covina-Valley Unified,23.0,,8.34519357281746,7.506666666666667,,school_district
+Huntington Beach Union High,68.0,,10.578354305089862,7.428411526946108,,school_district
+Anaheim Union High,61.0,,8.868023711857143,7.360651515151514,,school_district
+Anaheim Elementary,34.0,,9.349123503599216,7.323539888822116,,school_district
+San Dieguito Union High,29.0,,13.112666291416483,7.210427906976744,,school_district
+Rowland Unified,21.0,,10.268852403083953,7.193965909090909,,school_district
+Walnut Valley Unified,23.0,,11.703043092066077,7.149628378378378,,school_district
+Vista Unified,82.0,,9.133327876085035,6.970836333911127,,school_district
+Murrieta Valley Unified,104.0,,10.189996364781033,6.81317046985607,,school_district
+Apple Valley Unified,92.0,,11.189409302810855,6.694834166953195,,school_district
+Brea-Olinda Unified,25.0,,9.61939328287279,6.636889991728702,,school_district
+San Jacinto Unified,39.0,,7.302354873500364,6.578169642857143,,school_district
+Kern High,28.0,,10.862194116306933,6.542137254901961,,school_district
+Hayward Unified,45.0,,10.002569827578679,6.538568548387097,,school_district
+Redlands Unified,94.0,,10.04030329659375,6.441744973776224,,school_district
+Antelope Valley Union High,223.0,,9.751035881154072,6.39031994047619,,school_district
+San Lorenzo Unified,25.0,,6.537361171616948,6.2891590909090915,,school_district
+Hacienda la Puente Unified,40.0,,9.022478852364955,6.2862417503586805,,school_district
+Moreno Valley Unified,86.0,,7.036854888854785,6.2652765049416,,school_district
+Upland Unified,33.0,,9.024537124594486,6.244556451612903,,school_district
+Newhall,31.0,,8.480720123459118,6.22579365079365,,school_district
+Lake Elsinore Unified,101.0,,10.379859680259315,6.224875,,school_district
+Saugus Union,61.0,,10.609294427105045,6.1439453125000005,,school_district
+Norwalk-La Mirada Unified,38.0,,8.205610745377287,6.128991757235299,,school_district
+Livermore Valley Joint Unified,59.0,,7.984515396194982,6.109878251245158,,school_district
+Victor Elementary,77.0,,7.283863517220111,6.0869375,,school_district
+Brentwood Union,55.0,,7.518739391456367,6.082055873925501,,school_district
+Grossmont Union High,136.0,,8.7487709496256,6.006516493055555,,school_district
+Escondido Union,100.0,,7.567646385887862,5.986387098270615,,school_district
+Temecula Valley Unified,151.0,,7.583012150898159,5.94249828532236,,school_district
+Chino Valley Unified,74.0,,7.338122137138028,5.857678105493134,,school_district
+Hemet Unified,155.0,,12.247761071415505,5.846521226415095,,school_district
+Adelanto Elementary,44.0,,6.220542024121993,5.845815684014053,,school_district
+Pittsburg Unified,25.0,,6.733707758825784,5.837559849521204,,school_district
+San Leandro Unified,20.0,,9.323413992514034,5.830175076406784,,school_district
+Panama-Buena Vista Union,20.0,,9.194158264325559,5.828452650672806,,school_district
+Antioch Unified,55.0,,7.987470246570062,5.780930397727273,,school_district
+Chula Vista Elementary,94.0,,9.0205417790672,5.761034223543494,,school_district
+South Bay Union,25.0,,10.758553632184855,5.718841666666666,,school_district
+Merced City Elementary,61.0,,12.158436873117347,5.708296009771987,,school_district
+Riverside Unified,147.0,,7.477669164711115,5.686940104967956,,school_district
+Moorpark Unified,20.0,,7.693734959189589,5.6823820631166715,,school_district
+Corona-Norco Unified,178.0,,7.684036437938426,5.506784648961448,,school_district
+Alvord Unified,48.0,,6.358800122188008,5.359345693407961,,school_district
+Alta Loma Elementary,37.0,,6.655452962730053,5.229525862068965,,school_district
+Hesperia Unified,92.0,,8.722014388789647,5.2206063162849565,,school_district
+Bonsall Unified,25.0,,9.433157519379003,4.993805732484077,,school_district
+Cupertino Union,25.0,,8.640926106560894,4.948510416666667,,school_district
+Chaffey Joint Union High,115.0,,6.44639789131338,4.870517966360857,,school_district
+Simi Valley Unified,75.0,,5.964955824074688,4.820093632958802,,school_district
+Val Verde Unified,38.0,,10.480670693449886,4.711354622530717,,school_district
+Beaumont Unified,93.0,,6.009697611133103,4.453009020618557,,school_district
+Rialto Unified,56.0,,6.8662182884538865,4.34582911188669,,school_district
+East Whittier City Elementary,24.0,,10.357116223547331,4.343167209286274,,school_district
+Hollister,22.0,,5.817228470525607,4.28857333767927,,school_district
+Jurupa Unified,46.0,,8.002018793076246,4.278291962546399,,school_district
+Southern Kern Unified,20.0,,6.262536825251494,4.113013400517906,,school_district
+Dublin Unified,33.0,,6.996329766856794,4.053591666666667,,school_district
+Orcutt Union Elementary,23.0,,8.026441593835006,3.835074074074074,,school_district
+Menifee Union,153.0,,6.484039288338214,3.771165048543689,,school_district
+Perris Union High,67.0,,7.290369959822823,3.686555755395683,,school_district
+Fontana Unified,55.0,,6.280204634477113,3.6366554054054054,,school_district
