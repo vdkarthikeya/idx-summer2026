@@ -13,6 +13,8 @@ idx-summer2026/
 │   │   ├── 03_baseline_model.ipynb     # Week 4-6: Linear Regression baseline
 │   │   ├── 04_model_comparison.ipynb   # Week 5-6: Decision Tree / Random Forest comparison
 │   │   ├── 05_advanced_models.ipynb    # Week 7: XGBoost
+│   │   ├── 06_evaluation.ipynb         # Week 8: Error analysis by price quintile & school district
+│   │   ├── metrics_summary.csv         # Week 8: Saved quintile/district error breakdown
 │   │   ├── model_results_log.csv       # Week 5 snapshot (original May 2026 cutoff, 7 features)
 │   │   └── model_results_log_rolling.csv  # Rolling-origin log: every model x feature set x test month
 │   ├── raw_data/                       # Raw CRMLSSold CSVs + CA School District shapefile (not tracked in git)
@@ -85,6 +87,17 @@ Also uses the [CA School District Areas 2024-25](https://data.ca.gov/dataset/cal
 - **New best model: XGBoost (n_estimators=400, max_depth=8, learning_rate=0.05)** — R² (log) = 0.9266, R² (dollar) = 0.88, MAPE = 12.33%, MdAPE = 8.64%, beating Random Forest on every metric
 - Found that increasing tree depth (6 → 8) mattered more than lowering the learning rate for this feature set — likely because `school_district_encoded` interacts with `Latitude`/`Longitude`/`LivingArea` in ways that need slightly more complex trees to capture
 
+### Week 8 — Evaluation Expansion ✅
+**Notebook:** `06_evaluation.ipynb`
+- Rebuilt evaluation from scratch on the XGBoost model (retrained identically, confirmed reproducibility)
+- **Error by price quintile:** MdAPE ranges from ~6.5% (Q2) to ~13% (Q5); negative R² in the middle quintiles is an artifact of narrow price ranges within a band, not model failure
+- **Error by school district:** 161 of 937 districts had sufficient test volume to evaluate; worst-performing districts are low-volume coastal/resort markets, best-performing are high-volume suburban markets
+- Confirmed district underperformance is independent of luxury pricing (checked overlap between "high-error districts" and "high-price districts")
+- Saved `metrics_summary.csv` with the full quintile/district breakdown
+
+### Week 9 — Streamlit App (Optional) — Skipped
+Not pursued; prioritized documentation and wrap-up given the internship's end date.
+
 ## Current Best Model
 
 | Model | Feature set | Test month | R² (log) | R² (dollar) | MAPE | MdAPE |
@@ -93,12 +106,9 @@ Also uses the [CA School District Areas 2024-25](https://data.ca.gov/dataset/cal
 
 Full model-by-model, feature-set-by-feature-set history: `data/notebooks/model_results_log_rolling.csv`
 
-## What's Not Done Yet
+## Currently Working On
 
-- Week 8: Evaluation expansion (error broken out by price band/geography — `06_evaluation.ipynb`, `metrics_summary.csv`)
-- Week 9 (optional): Streamlit prediction app
-- Week 10: Full documentation polish
-- Weeks 11-12: Practice presentation, final presentation
+- **Week 10: Documentation** — writing up full methodology, feature set, and key decisions across the project
 
 ## Setup
 
@@ -112,3 +122,6 @@ brew install libomp
 ```
 
 Raw data files and the school district shapefile are excluded from version control (see `.gitignore`) — request FTP access separately per the task prompt; the school district shapefile is publicly downloadable from [data.ca.gov](https://data.ca.gov/dataset/california-school-district-areas-2024-25).
+
+---
+*Last updated: August 21, 2026*
