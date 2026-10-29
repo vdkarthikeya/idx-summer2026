@@ -1,44 +1,109 @@
-# IDX Exchange Summer 2026 Internship — California Property Close Price Prediction
+<div align="center">
 
-Predicting the close (final sale) price of California single-family residential properties using historical CRMLS MLS data.
+# California Home Price Prediction
 
-## Project Structure
+**An automated valuation model (AVM) that predicts the sale price of California single-family homes, built during my IDX Exchange data science internship (Summer 2026).**
+
+Python · pandas · scikit-learn · XGBoost · GeoPandas
+
+</div>
+
+## Result
+
+On a held-out month (June 2026), the final XGBoost model's typical prediction is within **8.64%** of the actual sale price.
+
+| Metric | Value |
+|---|---|
+| **MdAPE** (median absolute percentage error, headline metric) | **8.64%** |
+| R² (log price) | 0.9266 |
+| R² (dollars) | 0.8787 |
+| MAPE | 12.33% |
+
+- **Data:** 143K raw CRMLS sold-listing records, cleaned to about 71K single-family homes (Nov 2025 to Jun 2026)
+- **Model:** XGBoost, 400 trees, depth 8, learning rate 0.05, seed 42
+- **Test:** train on Nov 2025 to May 2026, test on the next month (June 2026), no shuffling
+
+MdAPE is the headline metric because a handful of ultra-luxury sales dominate MAPE and dollar R². The median is robust to them.
+
+## Approach
+
+<p align="center"><img src="docs/img/diagram-pipeline.png" alt="Pipeline from raw listings to evaluation" width="360"></p>
+
+**Rules set for the whole internship cohort:** chronological train/test split (predict the future from the past), and no `ListPrice` or `OriginalListPrice` (target leakage, and unavailable for off-market homes).
+
+**Features (10):** `LivingArea`, `BedroomsTotal`, `BathroomsTotalInteger`, `LotSizeSquareFeet`, `YearBuilt`, `Latitude`, `Longitude`, `bed_bath_ratio`, `property_age`, `school_district_encoded`. The target is `log1p(ClosePrice)`.
+
+## What I found
+
+### 1. I caught and fixed a data leakage bug
+
+My first Linear Regression scored a dollar R² of **-4,646.95**. The cause: outlier thresholds (lot size cap, price bounds) were computed on train and test together before the split, so test data shaped the cleaning rules. I moved the split to the start and now compute every threshold on training data only, freeze it, then apply it to the test set. Dollar R² went to -0.38 and MAPE fell from 47.75% to 37.86%. Every later step follows that rule.
+
+### 2. School district was the feature that mattered most for a simple model
+
+I spatially joined each home to one of 937 California school district boundaries, then target-encoded the district with 5-fold out-of-fold averages on train (so no home sees its own price) and a frozen lookup on test. Linear Regression MdAPE dropped from **29.27% to 14.58%**. Tree models improved less, because they already pick up location from latitude and longitude. `bed_bath_ratio` and `property_age` made almost no difference, which is a result worth reporting too.
+
+### 3. Deeper trees mattered more than a lower learning rate
+
+<p align="center"><img src="docs/img/chart-model-comparison.png" alt="MdAPE by model" width="760"></p>
+
+Lowering the learning rate alone barely moved XGBoost (9.01% to 8.89%). Going from depth 6 to depth 8 gave the real gain (8.64%), likely because the district feature interacts with latitude, longitude and living area. Within the 10-feature set, XGBoost beat Random Forest on every metric, but the MdAPE margin is narrow (8.64% vs 8.73%); the clearer gain is R² on log price (0.9266 vs 0.9174). On the older 7-feature set, Random Forest scored 8.42% MdAPE (see the log), so the feature set matters as much as the model.
+
+### 4. The model is weakest on luxury homes and in low-volume markets
+
+<p align="center"><img src="docs/img/chart-price-bands.png" alt="MdAPE by price band" width="760"></p>
+
+Error is lowest in the middle of the market (6.48% for $575K to $800K) and highest for the top fifth of prices (12.95%). Several middle bands show negative R², which is an artifact of computing R² on a narrow price range, not a model failure, so MdAPE is the number to trust there.
+
+<p align="center"><img src="docs/img/chart-districts.png" alt="MdAPE by school district" width="760"></p>
+
+Of 937 districts, 161 had at least 20 test homes. The worst are low-volume coastal and resort markets (Ojai, Pajaro Valley, Laguna Beach); the best are high-volume suburbs (Fontana, Perris, Menifee). I checked whether this was just the luxury finding repeated: the worst districts' homes were spread across price bands (top band 33.0%, lowest band 24.2%), so geography is a separate source of error, most likely from few comparable sales and mixed housing stock.
+
+## Limitations
+
+- One held-out month (June 2026), so the numbers describe that month, not every market condition.
+- The model was retrained from scratch in each notebook and not saved to disk. I verified that a fresh retrain reproduced the Week 7 results exactly.
+- Single-family homes only, using the listing fields available in the CRMLS export.
+- Not deployed. An optional Streamlit app was skipped in favor of documentation.
+
+## Repository layout
 
 ```
 idx-summer2026/
 ├── data/
 │   ├── notebooks/
-│   │   ├── 01_exploration.ipynb        # Week 2: EDA
-│   │   ├── 02_preprocessing.ipynb      # Week 3-6: Cleaning, train/test split, feature engineering
-│   │   ├── 03_baseline_model.ipynb     # Week 4-6: Linear Regression baseline
-│   │   ├── 04_model_comparison.ipynb   # Week 5-6: Decision Tree / Random Forest comparison
-│   │   ├── 05_advanced_models.ipynb    # Week 7: XGBoost
-│   │   ├── 06_evaluation.ipynb         # Week 8: Error analysis by price quintile & school district
-│   │   ├── metrics_summary.csv         # Week 8: Saved quintile/district error breakdown
-│   │   ├── model_results_log.csv       # Week 5 snapshot (original May 2026 cutoff, 7 features)
-│   │   └── model_results_log_rolling.csv  # Rolling-origin log: every model x feature set x test month
-│   ├── raw_data/                       # Raw CRMLSSold CSVs + CA School District shapefile (not tracked in git)
-│   └── processed/                      # Cleaned CSVs (not tracked in git)
-├── .gitignore
+│   │   ├── 01_exploration.ipynb        # EDA and missingness audit
+│   │   ├── 02_preprocessing.ipynb      # Cleaning, split, feature engineering
+│   │   ├── 03_baseline_model.ipynb     # Linear Regression baseline
+│   │   ├── 04_model_comparison.ipynb   # Decision Tree and Random Forest
+│   │   ├── 05_advanced_models.ipynb    # XGBoost
+│   │   ├── 06_evaluation.ipynb         # Error by price band and school district
+│   │   ├── metrics_summary.csv         # Saved band and district error breakdown
+│   │   ├── model_results_log.csv       # Early snapshot (May 2026 cutoff, 7 features)
+│   │   └── model_results_log_rolling.csv  # Every model x feature set x test month
+│   ├── raw_data/                       # CRMLS CSVs and shapefile (not tracked)
+│   └── processed/                      # Cleaned CSVs (not tracked)
+├── docs/                               # README charts and the script that makes them
 └── README.md
 ```
 
-## Data Source
+## Data
 
-CRMLS (California Regional Multiple Listing Service) monthly sold-listing exports, accessed via FTP. 8 months of data used as of Week 6/7: November 2025 – June 2026.
+- **CRMLS** (California Regional Multiple Listing Service) monthly sold-listing exports, accessed over FTP under the internship. The raw data is proprietary and is not in this repo.
+- **School districts:** [CA School District Areas 2024-25](https://data.ca.gov/dataset/california-school-district-areas-2024-25) (CDE via data.ca.gov), public.
+- Filtered to `PropertyType = Residential` and `PropertySubType = SingleFamilyResidence`.
 
-Filtered to `PropertyType = Residential` and `PropertySubType = SingleFamilyResidence` per task requirements.
+## Reproduce it
 
-Also uses the [CA School District Areas 2024-25](https://data.ca.gov/dataset/california-school-district-areas-2024-25) shapefile (CDE/data.ca.gov) for the Week 6 locational feature.
+```bash
+pip install pandas numpy scikit-learn xgboost geopandas shapely matplotlib
+brew install libomp          # macOS only, needed by XGBoost
+```
 
-## Evaluation Setup
+Add the CRMLS CSVs and the school district shapefile under `data/raw_data/`, then run notebooks 01 to 06 in order. Regenerate the README charts with `python docs/src/make_charts.py` (reads the tracked CSVs).
 
-- **Chronological train/test split** (no shuffling — mirrors production use: predicting future closes from past data)
-- **Rolling-origin cutoff**: currently train = Nov 2025–May 2026, test = June 2026 (shifted forward one month from the original May 2026 cutoff per team-wide instruction from Aidan)
-- **Banned features**: `ListPrice`, `OriginalListPrice` (target leakage — also inapplicable to off-market properties)
-- **Required metrics**: R² (log and dollar scale), MAPE, MdAPE — MdAPE is treated as the most reliable headline metric, since it's resistant to the handful of ultra-luxury sales that otherwise dominate MAPE and dollar-scale R²
-
-## Progress
+<details>
+<summary><b>Week-by-week log</b></summary>
 
 ### Week 1 — Setup ✅
 - Downloaded CRMLS data via FileZilla FTP
@@ -95,33 +160,10 @@ Also uses the [CA School District Areas 2024-25](https://data.ca.gov/dataset/cal
 - Confirmed district underperformance is independent of luxury pricing (checked overlap between "high-error districts" and "high-price districts")
 - Saved `metrics_summary.csv` with the full quintile/district breakdown
 
-### Week 9 — Streamlit App (Optional) — Skipped
-Not pursued; prioritized documentation and wrap-up given the internship's end date.
+### Week 9 — Streamlit app (optional), skipped
+Not pursued; documentation and wrap-up came first.
 
-## Current Best Model
-
-| Model | Feature set | Test month | R² (log) | R² (dollar) | MAPE | MdAPE |
-|---|---|---|---|---|---|---|
-| **XGBoost** (n_estimators=400, max_depth=8, lr=0.05) | 10-feature (+ school_district_encoded) | June 2026 | 0.9266 | 0.88 | 12.33% | **8.64%** |
-
-Full model-by-model, feature-set-by-feature-set history: `data/notebooks/model_results_log_rolling.csv`
-
-## Currently Working On
-
-- **Week 10: Documentation** — writing up full methodology, feature set, and key decisions across the project
-
-## Setup
-
-```bash
-pip install pandas numpy scikit-learn xgboost geopandas shapely
-```
-
-On macOS, XGBoost also requires OpenMP:
-```bash
-brew install libomp
-```
-
-Raw data files and the school district shapefile are excluded from version control (see `.gitignore`) — request FTP access separately per the task prompt; the school district shapefile is publicly downloadable from [data.ca.gov](https://data.ca.gov/dataset/california-school-district-areas-2024-25).
+</details>
 
 ---
-*Last updated: August 21, 2026*
+*Last updated: October 28, 2026*

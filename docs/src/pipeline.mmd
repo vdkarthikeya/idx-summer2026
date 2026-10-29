@@ -1,0 +1,9 @@
+flowchart TB
+  A[(CRMLS sold listings<br/>Nov 2025 - Jun 2026, FTP)] --> B[Filter to single-family<br/>residential, 143K to 71K rows]
+  B --> C[Chronological split<br/>train Nov-May, test Jun]
+  C --> D[Clean on train only<br/>caps, bounds, fills, then freeze]
+  D --> E[Features<br/>10 inputs incl. school district<br/>out-of-fold target encoding]
+  E --> F[Models<br/>Linear, Tree, Forest, XGBoost]
+  F --> G[Evaluate<br/>R2, MAPE, MdAPE<br/>by price band and district]
+  classDef key fill:#e6effa,stroke:#2b6cb0;
+  class C,D key
