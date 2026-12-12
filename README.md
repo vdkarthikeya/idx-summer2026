@@ -105,18 +105,18 @@ Add the CRMLS CSVs and the school district shapefile under `data/raw_data/`, the
 <details>
 <summary><b>Week-by-week log</b></summary>
 
-### Week 1 — Setup ✅
+### Week 1: Setup ✅
 - Downloaded CRMLS data via FileZilla FTP
 - Set up Python environment (VS Code + Jupyter)
 - Initialized GitHub repo
 
-### Week 2 — Exploration ✅
+### Week 2: Exploration ✅
 **Notebook:** `01_exploration.ipynb`
 - Loaded and concatenated monthly CSVs, filtered to Residential/SingleFamilyResidence
 - Ran missingness audit; identified core modeling features (`LivingArea`, `BedroomsTotal`, `BathroomsTotalInteger`, `LotSizeSquareFeet`, `YearBuilt`, `Latitude`, `Longitude`, `CloseDate`)
 - Exported filtered dataset to `data/processed/week2_filtered.csv`
 
-### Week 3 — Preprocessing ✅
+### Week 3: Preprocessing ✅
 **Notebook:** `02_preprocessing.ipynb`
 - Dropped high-missingness columns, zero-value rows, missing coordinates
 - Handled outliers in `LotSizeSquareFeet` (99.9th percentile cap) and `GarageSpaces`
@@ -124,35 +124,35 @@ Add the CRMLS CSVs and the school district shapefile under `data/raw_data/`, the
 - Applied `log1p(ClosePrice)` → `log_price`
 - Built the original chronological train/test split (train: Nov 2025–Apr 2026, test: May 2026)
 
-### Week 4 — Baseline Model ✅
+### Week 4: Baseline Model ✅
 **Notebook:** `03_baseline_model.ipynb`
 - Trained Linear Regression on 7 intrinsic features + `log_price`
 - Diagnosed a catastrophic dollar-scale R² (initially -4646.95), traced to a **data leakage issue**: statistical outlier thresholds (LotSize cap, ClosePrice bounds) were computed on the full dataset (train + test) before the split, letting test-set values influence the cleaning rules
 
-### Week 5 — Leakage Fix + Model Comparison ✅
+### Week 5: Leakage Fix + Model Comparison ✅
 **Notebooks:** `02_preprocessing.ipynb` (revision), `04_model_comparison.ipynb`
 - **Fixed the leakage**: moved the train/test split earlier in the pipeline; all statistical thresholds (LotSize cap/median, ClosePrice 0.5th/99.5th percentile bounds) now computed on training data only, then frozen and applied to test
 - Re-ran Linear Regression on corrected data: dollar-scale R² improved to -0.38
-- Compared Decision Tree (default + max_depth=10) and Random Forest (100 trees) — **Random Forest was the best model**: R² (dollar) = 0.854, MdAPE = 8.77%
+- Compared Decision Tree (default + max_depth=10) and Random Forest (100 trees); **Random Forest was the best model**: R² (dollar) = 0.854, MdAPE = 8.77%
 
-### Week 6 — Feature Engineering ✅
+### Week 6: Feature Engineering ✅
 **Notebooks:** `02_preprocessing.ipynb`, `03_baseline_model.ipynb`, `04_model_comparison.ipynb`
 
 - **Rolling-origin shift**: train/test cutoff moved forward one month (train: Nov 2025–May 2026, test: June 2026), per team-wide instruction. Row-quality filters and statistical thresholds were re-derived on the new training window; results stayed in a similar range to the May 2026 cutoff, confirming rolling-origin stability
 - **New features engineered:**
   - `bed_bath_ratio` = BedroomsTotal / BathroomsTotalInteger
-  - `property_age` = sale year − YearBuilt (with a sanity check dropping 7 rows where YearBuilt > sale year — likely new-construction pre-sales)
-  - `school_district_encoded` — spatial join of property lat/long against CA School District Areas 2024-25 boundaries, then target-encoded (K-fold out-of-fold on train, frozen train averages applied to test) to avoid leakage
-- **Result:** `bed_bath_ratio`/`property_age` had negligible effect on any model. `school_district_encoded` was a major improvement for Linear Regression (MdAPE 29.27% → 14.58%, R² dollar turned positive for the first time) and helped the depth-capped Decision Tree, but was roughly neutral for Random Forest — consistent with tree models already partially capturing location signal via `Latitude`/`Longitude` splits
+  - `property_age` = sale year − YearBuilt (with a sanity check dropping 7 rows where YearBuilt > sale year; likely new-construction pre-sales)
+  - `school_district_encoded`: spatial join of property lat/long against CA School District Areas 2024-25 boundaries, then target-encoded (K-fold out-of-fold on train, frozen train averages applied to test) to avoid leakage
+- **Result:** `bed_bath_ratio`/`property_age` had negligible effect on any model. `school_district_encoded` was a major improvement for Linear Regression (MdAPE 29.27% → 14.58%, R² dollar turned positive for the first time) and helped the depth-capped Decision Tree, but was roughly neutral for Random Forest: consistent with tree models already partially capturing location signal via `Latitude`/`Longitude` splits
 - Full old-vs-new feature set comparison logged in `model_results_log_rolling.csv`
 
-### Week 7 — Advanced Models ✅
+### Week 7: Advanced Models ✅
 **Notebook:** `05_advanced_models.ipynb`
 - Trained XGBoost across 3 hyperparameter configurations (varying `n_estimators`, `max_depth`, `learning_rate`) against the Random Forest benchmark, using the full 10-feature set
-- **New best model: XGBoost (n_estimators=400, max_depth=8, learning_rate=0.05)** — R² (log) = 0.9266, R² (dollar) = 0.88, MAPE = 12.33%, MdAPE = 8.64%, beating Random Forest on every metric
-- Found that increasing tree depth (6 → 8) mattered more than lowering the learning rate for this feature set — likely because `school_district_encoded` interacts with `Latitude`/`Longitude`/`LivingArea` in ways that need slightly more complex trees to capture
+- **New best model: XGBoost (n_estimators=400, max_depth=8, learning_rate=0.05)**: R² (log) = 0.9266, R² (dollar) = 0.88, MAPE = 12.33%, MdAPE = 8.64%, beating Random Forest on every metric
+- Found that increasing tree depth (6 → 8) mattered more than lowering the learning rate for this feature set, likely because `school_district_encoded` interacts with `Latitude`/`Longitude`/`LivingArea` in ways that need slightly more complex trees to capture
 
-### Week 8 — Evaluation Expansion ✅
+### Week 8: Evaluation Expansion ✅
 **Notebook:** `06_evaluation.ipynb`
 - Rebuilt evaluation from scratch on the XGBoost model (retrained identically, confirmed reproducibility)
 - **Error by price quintile:** MdAPE ranges from ~6.5% (Q2) to ~13% (Q5); negative R² in the middle quintiles is an artifact of narrow price ranges within a band, not model failure
@@ -160,7 +160,7 @@ Add the CRMLS CSVs and the school district shapefile under `data/raw_data/`, the
 - Confirmed district underperformance is independent of luxury pricing (checked overlap between "high-error districts" and "high-price districts")
 - Saved `metrics_summary.csv` with the full quintile/district breakdown
 
-### Week 9 — Streamlit app (optional), skipped
+### Week 9: Streamlit app (optional), skipped
 Not pursued; documentation and wrap-up came first.
 
 </details>
